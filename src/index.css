@@ -1,0 +1,192 @@
+/* ===== Variables de color ===== */
+:root {
+  --fondo: #f3f5f9;
+  --tarjeta: #ffffff;
+  --texto: #1f2937;
+  --texto-suave: #6b7280;
+  --borde: #e5e7eb;
+  --primario: #2563eb;
+  --primario-hover: #1d4ed8;
+  --verde: #15803d;
+  --verde-fondo: #dcfce7;
+  --rojo: #b91c1c;
+  --rojo-fondo: #fee2e2;
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* ===== Encabezado ===== */
+.encabezado {
+  background: var(--primario);
+  color: white;
+  padding: 24px 32px;
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.encabezado p {
+  margin: 4px 0 0;
+  opacity: 0.85;
+}
+
+/* ===== Distribución en dos columnas ===== */
+.contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* En pantallas pequeñas, una sola columna */
+@media (max-width: 800px) {
+  .contenido {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Paneles ===== */
+.panel {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.panel h2 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+}
+
+.mensaje {
+  color: var(--texto-suave);
+  margin: 0;
+}
+
+.mensaje.error {
+  color: var(--rojo);
+}
+
+/* ===== Lista de equipos (tarjetas) ===== */
+.lista-equipos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.equipo {
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.equipo-nombre {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.equipo-categoria {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* Etiqueta de estado */
+.estado {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.estado.disponible {
+  background: var(--verde-fondo);
+  color: var(--verde);
+}
+
+.estado.no-disponible {
+  background: var(--rojo-fondo);
+  color: var(--rojo);
+}
+
+/* ===== Botones ===== */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--primario);
+  color: white;
+  font-weight: 600;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primario-hover);
+}
+
+button:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.equipo button {
+  margin-top: auto;
+}
+
+/* ===== Formulario ===== */
+.equipo-seleccionado {
+  background: var(--fondo);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo input {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.campo input:focus {
+  outline: 2px solid var(--primario);
+  border-color: transparent;
+}
+
+form button {
+  width: 100%;
+}
